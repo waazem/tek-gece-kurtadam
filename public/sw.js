@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kurtadam-v4';
+const CACHE_NAME = 'kurtadam-v5';
 const ASSETS = [
   '/',
   '/index.html',

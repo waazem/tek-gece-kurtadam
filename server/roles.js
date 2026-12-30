@@ -7,6 +7,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: 1,
     emoji: '🎭',
+    image: '/images/roles/doppelganger.jpg',
     shortDesc: 'Başka bir oyuncunun kartına bakıp onun rolüne bürünür.',
     nightPrompt: 'Bir oyuncunun kartına bak. Artık o rolsün; gerekirse aksiyonunu hemen uygula.',
     rules: 'Gece ilk uyanan roldür. Seçtiği oyuncunun kartına bakar (değiştirmez) ve o rol olur. Eğer Kâhin, Hırsız, Belalı veya Sarhoş görürse aksiyonunu hemen yapar. Kurtadam veya Mason görürse onların turunda uyanır. Hizmetkâr görürse turunun sonunda kurtadamları görür. Uykusuz görürse Uykusuz\'dan hemen sonra uyanır.'
@@ -135,6 +136,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: null,
     emoji: '🏹',
+    image: '/images/roles/hunter.jpg',
     shortDesc: 'Oylamada ölürse, oy verdiği kişi de onunla birlikte ölür.',
     nightPrompt: null,
     rules: 'Köy takımındadır. Gece uyanmaz. Eğer oylamada elenirse işaret ettiği (oy verdiği) oyuncu da elenir.'
