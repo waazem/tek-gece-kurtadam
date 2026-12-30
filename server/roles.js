@@ -19,6 +19,7 @@ const ROLES = {
     maxCount: 2,
     wakeOrder: 2,
     emoji: '🐺',
+    image: '/images/roles/werewolf.jpg',
     shortDesc: 'Diğer kurtadamı görür. Yalnızsa ortadan 1 karta bakabilir.',
     nightPrompt: 'Diğer kurtadamları gör. Eğer tek başınaysan ortadaki 1 karta bakabilirsin.',
     rules: 'Kurtadam takımındadır. Hiçbir kurtadam ölmezse kazanırlar. Eğer oyunda tek kurtadamsa (Yalnız Kurt) ortadaki 3 karttan birine gizlice bakabilir.'
@@ -31,6 +32,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: 3,
     emoji: '🗡️',
+    image: '/images/roles/minion.jpg',
     shortDesc: 'Kurtadamları görür ama kurtadamlar onu görmez.',
     nightPrompt: 'Kurtadamların kim olduğunu gör.',
     rules: 'Kurtadam takımındadır. Kendisi ölse bile kurtadamlar yaşarsa kazanır. Oyunda hiç kurtadam yoksa (hepsi ortadaysa) kendisi dışında biri ölürse kazanır.'
@@ -55,6 +57,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: 5,
     emoji: '🔮',
+    image: '/images/roles/seer.jpg',
     shortDesc: 'Bir oyuncunun kartına veya ortadaki 2 karta bakar.',
     nightPrompt: 'Bir oyuncunun kartını veya ortadaki 2 kartı seçip gör.',
     rules: 'Köy takımındadır. Bilgi toplayarak kurtadamları ortaya çıkarmaya çalışır.'
@@ -67,6 +70,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: 6,
     emoji: '🦹',
+    image: '/images/roles/robber.jpg',
     shortDesc: 'Bir oyuncunun kartını çalar ve yeni kartını görür.',
     nightPrompt: 'Kartını değiştirmek istediğin bir oyuncuyu seç ve yeni kartını gör.',
     rules: 'Seçtiği oyuncuyla kartını değiştirir ve yeni kartına bakar. Artık o yeni kartın takımındadır! Kurtadamı çalarsa kurtadam olur.'
@@ -79,6 +83,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: 7,
     emoji: '🃏',
+    image: '/images/roles/troublemaker.jpg',
     shortDesc: 'Başka iki oyuncunun kartlarını bakmadan yer değiştirir.',
     nightPrompt: 'Yer değiştirmek istediğin 2 farklı oyuncu seç (kendi kartına dokunamazsın).',
     rules: 'Köy takımındadır. Kendi kartı hariç iki oyuncunun kartını bakmadan takas eder.'
@@ -91,6 +96,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: 8,
     emoji: '🍺',
+    image: '/images/roles/drunk.jpg',
     shortDesc: 'Kartını ortadan bir kartla bakmadan değiştirir.',
     nightPrompt: 'Ortadan değiştirmek istediğin 1 kart seç (yeni rolünü göremezsin).',
     rules: 'Kendi kartını ortadaki kartlardan biriyle bakmadan değiştirir. Oyun sonundaki yeni takımına göre kazanır veya kaybeder.'
@@ -103,6 +109,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: 9,
     emoji: '👁️',
+    image: '/images/roles/insomniac.jpg',
     shortDesc: 'Gece sonunda kendi kartına bakıp değişip değişmediğini görür.',
     nightPrompt: 'Gece sonunda önündeki kartı kontrol et.',
     rules: 'Köy takımındadır. Tüm takaslar bittikten sonra kendi kartına bakarak hâlâ Uykusuz olup olmadığını kontrol eder.'
@@ -115,6 +122,7 @@ const ROLES = {
     maxCount: 3,
     wakeOrder: null,
     emoji: '🌾',
+    image: '/images/roles/villager.jpg',
     shortDesc: 'Özel gücü yoktur. Tartışmada çıkarım yapar.',
     nightPrompt: null,
     rules: 'Köy takımındadır. Gece uyanmaz. Gündüz tartışmasında yalan söyleyenleri yakalamaya çalışır.'
@@ -139,6 +147,7 @@ const ROLES = {
     maxCount: 1,
     wakeOrder: null,
     emoji: '🪦',
+    image: '/images/roles/tanner.jpg',
     shortDesc: 'Tek başınadır. Yalnızca oylamada kendisi ölürse kazanır.',
     nightPrompt: null,
     rules: 'Hiçbir takıma bağlı değildir. Ölmeyi ister. Ölürse kazanır; kurtadam takımı kaybeder.'

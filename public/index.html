@@ -119,12 +119,21 @@
               <p>DOKUN VE GÖR</p>
             </div>
             <div class="flip-face flip-back" id="reveal-card-back">
-              <div class="role-card-emoji" id="reveal-emoji">🎭</div>
-              <h2 class="role-card-name" id="reveal-name">Rol</h2>
-              <div class="role-card-team" id="reveal-team">Takım</div>
-              <p class="role-card-desc" id="reveal-desc"></p>
+              <img id="reveal-art" class="role-reveal-art" alt="Rol Kartı" hidden>
+              <div id="reveal-fallback">
+                <div class="role-card-emoji" id="reveal-emoji">🎭</div>
+                <h2 class="role-card-name" id="reveal-name">Rol</h2>
+                <div class="role-card-team" id="reveal-team">Takım</div>
+                <p class="role-card-desc" id="reveal-desc"></p>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div id="reveal-meta-below" class="reveal-meta-below" hidden>
+          <strong id="reveal-below-name" style="display:block; font-family:var(--font-display); font-size:1.1rem; color:var(--text);"></strong>
+          <div class="role-card-team" id="reveal-below-team"></div>
+          <p class="role-card-desc" id="reveal-below-desc"></p>
         </div>
 
         <button id="btn-confirm-role" class="btn btn-primary" style="max-width:260px;" disabled>Gördüm, Hazırım</button>

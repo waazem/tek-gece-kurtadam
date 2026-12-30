@@ -88,9 +88,17 @@
       const div = document.createElement('div');
       div.className = 'rule-item';
       const orderTag = role.wakeOrder ? `${role.wakeOrder}. Gece Sırası` : 'Gece uyanmaz';
+      const thumb = role.image
+        ? `<img src="${role.image}" alt="${escapeHtml(role.name)}" class="role-thumb role-thumb-lg">`
+        : `<span style="font-size:1.9rem; width:44px; text-align:center; flex-shrink:0;">${role.emoji}</span>`;
       div.innerHTML = `
-        <strong>${role.emoji} ${role.name} <span class="muted" style="font-weight:400; font-size:0.78rem;">· ${orderTag} · ${teamLabel(role.team)}</span></strong>
-        <p>${role.rules}</p>
+        <div class="rule-item-flex">
+          ${thumb}
+          <div class="rule-item-body">
+            <strong>${role.name} <span class="muted" style="font-weight:400; font-size:0.78rem;">· ${orderTag} · ${teamLabel(role.team)}</span></strong>
+            <p>${role.rules}</p>
+          </div>
+        </div>
       `;
       container.appendChild(div);
     }
@@ -134,9 +142,12 @@
       tile.type = 'button';
       tile.className = `role-tile ${teamClass(role.team)}${count > 0 ? ' selected' : ''}`;
       tile.disabled = !isHost;
+      const iconHtml = role.image
+        ? `<img src="${role.image}" alt="${escapeHtml(role.name)}" class="role-thumb">`
+        : `<span class="role-tile-emoji">${role.emoji}</span>`;
       tile.innerHTML = `
         <span class="role-tile-left">
-          <span class="role-tile-emoji">${role.emoji}</span>
+          ${iconHtml}
           <span class="role-tile-name">${role.name}</span>
         </span>
         <span class="role-tile-count">${count > 0 ? count : '+'}</span>
@@ -184,12 +195,31 @@
     $('topbar-room').textContent = `ODA ${state.code}`;
     const role = catalog.roles[state.me?.initialRole];
     if (role) {
-      $('reveal-emoji').textContent = role.emoji;
-      $('reveal-name').textContent = role.name;
-      $('reveal-team').textContent = teamLabel(role.team);
-      $('reveal-desc').textContent = role.shortDesc;
       const back = $('reveal-card-back');
-      back.className = `flip-face flip-back ${teamClass(role.team)}`;
+      const art = $('reveal-art');
+      const fallback = $('reveal-fallback');
+      const metaBelow = $('reveal-meta-below');
+
+      if (role.image) {
+        back.className = `flip-face flip-back has-art ${teamClass(role.team)}`;
+        art.src = role.image;
+        art.alt = role.name;
+        art.hidden = false;
+        fallback.hidden = true;
+        $('reveal-below-name').textContent = role.name;
+        $('reveal-below-team').textContent = teamLabel(role.team);
+        $('reveal-below-desc').textContent = role.shortDesc;
+        metaBelow.hidden = !cardFlipped;
+      } else {
+        back.className = `flip-face flip-back ${teamClass(role.team)}`;
+        art.hidden = true;
+        fallback.hidden = false;
+        metaBelow.hidden = true;
+        $('reveal-emoji').textContent = role.emoji;
+        $('reveal-name').textContent = role.name;
+        $('reveal-team').textContent = teamLabel(role.team);
+        $('reveal-desc').textContent = role.shortDesc;
+      }
     }
     const flipCard = $('flip-card');
     flipCard.classList.toggle('flipped', cardFlipped);
@@ -570,8 +600,11 @@
       const r = catalog.roles[rId];
       const box = document.createElement('div');
       box.className = 'center-card-box';
+      const visual = r?.image
+        ? `<img src="${r.image}" alt="${escapeHtml(r.name)}" class="center-card-art">`
+        : `<span class="emoji">${r?.emoji || '🃏'}</span>`;
       box.innerHTML = `
-        <span class="emoji">${r?.emoji || '🃏'}</span>
+        ${visual}
         <strong>${r?.name || rId}</strong>
         <div class="result-meta">Orta ${idx + 1}</div>
       `;
