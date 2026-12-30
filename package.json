@@ -1,0 +1,14 @@
+{
+  "name": "tek-gece-kurtadam",
+  "version": "1.0.0",
+  "description": "One Night Ultimate Werewolf — Online Çok Oyunculu PWA",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node server/test-engine.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

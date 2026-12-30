@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Tek Gece Kurtadam — Online Çok Oyunculu</title>
+  <meta name="description" content="One Night Ultimate Werewolf oyununun Türkçe, oda koduyla oynanan online çok oyunculu mobil web uygulaması.">
+  <meta name="theme-color" content="#101318">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kurtadam">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar" hidden>
+      <div class="topbar-brand">
+        <img src="/icons/icon.svg" alt="Tek Gece Kurtadam">
+        <span class="topbar-title" id="topbar-room">KURTADAM</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-rules" title="Kurallar ve Roller" aria-label="Kurallar">?</button>
+        <button class="icon-btn" id="btn-voice" title="Sesli Anlatıcı Aç/Kapat" aria-label="Sesli Anlatıcı">🎙️</button>
+        <button class="icon-btn" id="btn-sound" title="Ses Aç/Kapat" aria-label="Ses">🔊</button>
+        <button class="icon-btn" id="btn-leave" title="Odadan Ayrıl" aria-label="Ayrıl">✕</button>
+      </div>
+    </header>
+
+    <!-- VIEW: HOME -->
+    <section class="view active" id="view-home">
+      <div class="hero-emblem">
+        <img src="/icons/icon.svg" alt="Kurtadam Amblemi">
+      </div>
+      <h1 class="hero-title">Tek Gece<br>Kurtadam</h1>
+      <p class="subtitle">Herkes kendi telefonundan oda kodu ile katılır. Tek gece, tek tartışma, tek oylama.</p>
+
+      <div class="panel">
+        <label class="field-label" for="input-name">Oyuncu Adın</label>
+        <input id="input-name" class="text-input mb-3" type="text" maxlength="18" placeholder="Örn: Ahmet" autocomplete="nickname">
+        <button id="btn-create-room" class="btn btn-primary">Yeni Oda Kur</button>
+
+        <div class="divider-text">veya odaya katıl</div>
+
+        <label class="field-label" for="input-code">4 Haneli Oda Kodu</label>
+        <input id="input-code" class="text-input code-input mb-3" type="text" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters">
+        <button id="btn-join-room" class="btn btn-secondary">Odaya Katıl</button>
+      </div>
+
+      <div class="center-text mt-2">
+        <button id="btn-home-rules" class="btn btn-secondary btn-sm">Rolleri ve Kuralları Gör</button>
+      </div>
+
+      <div id="pwa-install-card" class="panel install-card mt-3" hidden>
+        <div class="install-card-head">
+          <img src="/icons/icon.svg" alt="İkon" class="install-icon">
+          <div style="min-width:0; flex:1;">
+            <strong style="display:block; font-size:0.9rem;">Uygulama Olarak Yükle (Ücretsiz)</strong>
+            <span id="pwa-install-text" class="small muted"></span>
+          </div>
+          <button id="btn-dismiss-install" class="icon-btn" style="width:28px; height:28px; font-size:0.8rem;" aria-label="Gizle">✕</button>
+        </div>
+        <button id="btn-pwa-install" class="btn btn-primary btn-sm mt-2" style="width:100%;" hidden>Ana Ekrana Ekle</button>
+      </div>
+    </section>
+
+    <!-- VIEW: LOBBY -->
+    <section class="view" id="view-lobby">
+      <div class="panel">
+        <div class="room-header">
+          <div class="room-code-box">
+            <span class="room-code-label">Oda Kodu</span>
+            <span class="room-code-value" id="lobby-code">----</span>
+          </div>
+          <button id="btn-copy-link" class="btn btn-secondary btn-sm">Daveti Kopyala</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="sub-title">Oyuncular (<span id="lobby-player-count">0</span>/10)</h3>
+        <div class="player-list" id="lobby-players"></div>
+      </div>
+
+      <div class="panel">
+        <div class="role-counter">
+          <h3 class="sub-title" style="margin:0;">Oyundaki Kartlar</h3>
+          <span id="role-count-status"></span>
+        </div>
+        <div class="role-grid" id="lobby-roles"></div>
+        <div class="btn-row mt-3" id="host-role-controls">
+          <button id="btn-preset-roles" class="btn btn-secondary btn-sm" style="width:100%;">Önerilen Dağılım</button>
+          <div class="duration-row" id="duration-picker">
+            <button class="duration-btn" data-sec="180">3 dk</button>
+            <button class="duration-btn active" data-sec="240">4 dk</button>
+            <button class="duration-btn" data-sec="300">5 dk</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+      <button id="btn-start-game" class="btn btn-primary" disabled>Oyunu Başlat</button>
+      <p id="lobby-hint" class="small muted center-text mt-2"></p>
+    </section>
+
+    <!-- VIEW: ROLE REVEAL -->
+    <section class="view" id="view-role_reveal">
+      <p class="small muted center-text mb-2">Kartını görmek için üzerine dokun. Kimseye gösterme!</p>
+      <div class="reveal-stage">
+        <div class="flip-card" id="flip-card" role="button" tabindex="0" aria-label="Rol kartını çevir">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front">
+              <img src="/icons/icon.svg" alt="Kart Arkası">
+              <p>DOKUN VE GÖR</p>
+            </div>
+            <div class="flip-face flip-back" id="reveal-card-back">
+              <div class="role-card-emoji" id="reveal-emoji">🎭</div>
+              <h2 class="role-card-name" id="reveal-name">Rol</h2>
+              <div class="role-card-team" id="reveal-team">Takım</div>
+              <p class="role-card-desc" id="reveal-desc"></p>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-confirm-role" class="btn btn-primary" style="max-width:260px;" disabled>Gördüm, Hazırım</button>
+        <p id="reveal-wait-text" class="small muted center-text mt-2"></p>
+      </div>
+    </section>
+
+    <!-- VIEW: NIGHT -->
+    <section class="view" id="view-night">
+      <div class="night-progress">
+        <span id="night-step-label">Gece çöküyor…</span>
+        <span id="night-timer">--</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="night-progress-fill" style="width:0%"></div>
+      </div>
+
+      <div id="night-content" style="flex:1; display:flex; flex-direction:column;"></div>
+
+      <div id="night-info-feed" class="mt-3"></div>
+    </section>
+
+    <!-- VIEW: DISCUSSION -->
+    <section class="view" id="view-discussion">
+      <div class="panel center-text">
+        <span class="room-code-label">Gündüz Tartışması</span>
+        <div class="timer-display" id="discussion-timer">04:00</div>
+        <p class="small muted" style="margin:4px 0 0;">Kurtadamı bulmak için tartışın. Kartlarınız gece değişmiş olabilir!</p>
+      </div>
+
+      <div id="discussion-my-notes" class="panel" hidden>
+        <h3 class="sub-title">Gece Edindiğin Bilgiler (Gizli)</h3>
+        <div id="discussion-notes-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="sub-title">Oyundaki Tüm Kartlar</h3>
+        <div class="role-chip-list" id="discussion-roles"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="sub-title">Oylamaya Hazırlık (<span id="ready-count">0/0</span>)</h3>
+        <div class="player-list" id="discussion-players"></div>
+      </div>
+
+      <div class="spacer"></div>
+      <button id="btn-ready-vote" class="btn btn-primary">Oy Kullanmaya Hazırım</button>
+      <button id="btn-force-vote" class="btn btn-secondary mt-2" hidden>Şimdi Oylamaya Geç (Kurucu)</button>
+    </section>
+
+    <!-- VIEW: VOTING -->
+    <section class="view" id="view-voting">
+      <div class="panel center-text">
+        <span class="room-code-label">Oylama Zamanı</span>
+        <div class="timer-display urgent" id="voting-timer">01:00</div>
+        <p class="small muted" style="margin:4px 0 0;">Elenmesini istediğin oyuncuyu seç. Kendine oy veremezsin.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="sub-title">Bir Oyuncu Seç (<span id="voted-count">0/0</span> oy verdi)</h3>
+        <div class="target-grid" id="voting-targets"></div>
+      </div>
+
+      <div class="spacer"></div>
+      <p id="voting-status" class="small muted center-text"></p>
+    </section>
+
+    <!-- VIEW: RESULTS -->
+    <section class="view" id="view-results">
+      <div class="result-banner" id="result-banner">
+        <h2 id="result-headline">Sonuç</h2>
+        <p class="small" id="result-summary" style="margin:0; line-height:1.45;"></p>
+      </div>
+
+      <div id="result-hunter-alert" class="info-box" hidden></div>
+
+      <div class="panel">
+        <h3 class="sub-title">Oylama ve Son Kartlar</h3>
+        <div id="result-players"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="sub-title">Ortadaki 3 Kart</h3>
+        <div class="center-reveal-grid" id="result-center"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="sub-title">Gece Özeti</h3>
+        <ol class="night-log-list" id="result-log"></ol>
+      </div>
+
+      <div class="spacer"></div>
+      <button id="btn-rematch" class="btn btn-primary" hidden>Yeni El Oyna</button>
+      <p id="result-wait-host" class="small muted center-text mt-2" hidden>Yeni el için oda kurucusu bekleniyor…</p>
+    </section>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="rules-modal">
+    <div class="modal-sheet">
+      <div class="room-header mb-3">
+        <h2 class="section-title" style="margin:0;">Roller ve Gece Sırası</h2>
+        <button class="icon-btn" id="btn-close-rules" aria-label="Kapat">✕</button>
+      </div>
+      <p class="small muted mb-3">
+        <strong>Altın Kural:</strong> Gece aksiyonları başlangıç kartıyla yapılır, ama kazanıp kazanmadığın oyun sonunda önündeki <em>son karta</em> göre belirlenir.
+        Eşitlikte eşitlikteki herkes ölür; herkes 1 oy alırsa kimse ölmez.
+      </p>
+      <div id="rules-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

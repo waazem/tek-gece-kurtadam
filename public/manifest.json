@@ -1,0 +1,19 @@
+{
+  "name": "Tek Gece Kurtadam",
+  "short_name": "Kurtadam",
+  "description": "One Night Ultimate Werewolf — Online çok oyunculu mobil web oyunu.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111418",
+  "theme_color": "#111418",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

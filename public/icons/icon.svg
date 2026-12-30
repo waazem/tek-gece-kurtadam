@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#1f252e"/>
+      <stop offset="100%" stop-color="#101318"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecc06e"/>
+      <stop offset="55%" stop-color="#d89b3c"/>
+      <stop offset="100%" stop-color="#a87020"/>
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="url(#gold)" stroke-width="4" opacity="0.35"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.2" stroke-dasharray="6 10"/>
+  <!-- Crescent Moon -->
+  <path d="M294 112 A140 140 0 1 0 398 332 A112 112 0 1 1 294 112 Z" fill="url(#gold)" filter="url(#glow)" opacity="0.95"/>
+  <!-- Stylized Wolf Head howling to the right-top -->
+  <path d="M180 392
+           C188 352, 206 324, 224 298
+           C214 282, 208 262, 214 244
+           L224 218 L244 236
+           L260 202 L274 234
+           C296 226, 326 204, 354 186
+           C362 181, 369 186, 366 196
+           C359 216, 344 234, 324 248
+           L340 256
+           C322 272, 298 282, 280 288
+           C294 316, 314 352, 328 392
+           C294 402, 224 404, 180 392 Z"
+        fill="#14181e" stroke="url(#gold)" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Subtle eye -->
+  <polygon points="274,238 292,232 284,244" fill="#ecc06e"/>
+  <!-- Small distant stars -->
+  <circle cx="378" cy="146" r="3" fill="#f2e9d8" opacity="0.8"/>
+  <circle cx="402" cy="186" r="2" fill="#f2e9d8" opacity="0.5"/>
+  <circle cx="348" cy="122" r="2.2" fill="#ecc06e" opacity="0.65"/>
+</svg>
